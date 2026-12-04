@@ -1,0 +1,598 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SharePlate — Donor Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5d0905a6a371e32f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-yellow': '#F7E8A4',
+        'vibrant-orange': '#F4A51C',
+        'tomato-red': '#E94B20',
+        'forest-green': '#14532D',
+        'cream': '#FFF9E9',
+        'ink': '#18170F',
+        'ink-muted': '#49473B',
+        'primary': '#14532D',
+        'on-primary': '#FFF9E9',
+        'primary-container': '#B1F2BE',
+        'on-primary-container': '#00210D',
+        'secondary': '#B32A00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDBD2',
+        'on-secondary-container': '#3C0800',
+        'tertiary': '#F4A51C',
+        'on-tertiary': '#1D1C12',
+        'tertiary-container': '#FFEEDC',
+        'on-tertiary-container': '#291800',
+        'surface': '#FFF9E9',
+        'on-surface': '#1D1C12',
+        'surface-container-low': '#F6F0E1',
+        'surface-container': '#F7E8A4',
+        'surface-container-high': '#E8E2D3',
+        'on-surface-variant': '#49473B',
+        'outline': '#14532D',
+        'outline-variant': '#CBC6B7',
+        'success': '#14532D',
+        'on-success': '#FFF9E9',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '74px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'display-md': ['44px', { lineHeight: '48px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '30px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-cream text-ink font-body antialiased selection:bg-warm-yellow selection:text-ink" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- FIXED LEFT SIDEBAR (Desktop) -->
+    <aside aria-label="Dashboard sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 min-h-[1024px] bg-forest-green text-cream border-r-2 border-ink z-40 justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Logo -->
+        <a href="../landing/SharePlateLanding.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-yellow rounded-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-warm-yellow border-2 border-ink shadow-[2px_2px_0px_#F4A51C]" aria-hidden="true">
+            <svg class="w-6 h-6 text-forest-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="8"></circle>
+              <path d="M12 8v8"></path>
+              <path d="M8 12h8"></path>
+            </svg>
+          </span>
+          <span class="font-display text-headline-md text-warm-yellow uppercase tracking-wide" data-design-text-token="headline-md">SHAREPLATE</span>
+        </a>
+
+        <!-- Sidebar Navigation -->
+        <nav aria-label="Donor navigation" class="flex flex-col gap-gutter-sm">
+          <a href="#overview" class="flex items-center gap-gutter-sm rounded-full bg-warm-yellow text-ink border-2 border-ink px-gutter-md py-2.5 shadow-[3px_3px_0px_#F4A51C]" aria-current="page">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </a>
+
+          <a href="#create-donation" class="flex items-center gap-gutter-sm rounded-full text-cream hover:bg-primary-container hover:text-on-primary-container px-gutter-md py-2.5 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Create Donation</span>
+          </a>
+
+          <a href="#active-donations" class="flex items-center gap-gutter-sm rounded-full text-cream hover:bg-primary-container hover:text-on-primary-container px-gutter-md py-2.5 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lunch_dining</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">My Donations</span>
+          </a>
+
+          <a href="#ngo-requests" class="flex items-center justify-between gap-gutter-sm rounded-full text-cream hover:bg-primary-container hover:text-on-primary-container px-gutter-md py-2.5 transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">handshake</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">NGO Requests</span>
+            </span>
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-tomato-red text-ink border border-ink font-label text-label-md tabular-nums" data-design-text-token="label-md">2</span>
+          </a>
+
+          <a href="#recent-activity" class="flex items-center gap-gutter-sm rounded-full text-cream hover:bg-primary-container hover:text-on-primary-container px-gutter-md py-2.5 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Pickup Tracking</span>
+          </a>
+
+          <a href="#impact-chart" class="flex items-center gap-gutter-sm rounded-full text-cream hover:bg-primary-container hover:text-on-primary-container px-gutter-md py-2.5 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Donation History</span>
+          </a>
+
+          <a href="#settings" class="flex items-center gap-gutter-sm rounded-full text-cream hover:bg-primary-container hover:text-on-primary-container px-gutter-md py-2.5 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Kitchen Partner Stamp -->
+      <div class="rounded-md bg-cream text-ink border-2 border-ink p-gutter-md shadow-[4px_4px_0px_#F4A51C] flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-forest-green uppercase" data-design-text-token="label-md">Verified Kitchen</span>
+        <p class="font-headline text-headline-sm text-ink uppercase" data-design-text-token="headline-sm">Verde Bistro</p>
+        <p class="font-body text-body-sm text-on-surface-variant text-balance" data-design-text-token="body-sm">Zero-waste partner since 2024</p>
+      </div>
+    </aside>
+
+    <!-- MOBILE HEADER & DRAWER (<1024px) -->
+    <div class="lg:hidden sticky top-0 z-50 bg-forest-green text-cream border-b-2 border-ink">
+      <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-md">
+        <a href="../landing/SharePlateLanding.html" class="inline-flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-warm-yellow border-2 border-ink" aria-hidden="true">
+            <svg class="w-5 h-5 text-forest-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="8"></circle>
+              <path d="M12 8v8"></path>
+              <path d="M8 12h8"></path>
+            </svg>
+          </span>
+          <span class="font-display text-headline-md text-warm-yellow uppercase" data-design-text-token="headline-md">SHAREPLATE</span>
+        </a>
+
+        <button id="mobile-sidebar-toggle" data-component-id="button-mobile-menu" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open dashboard menu" aria-expanded="false" aria-controls="mobile-sidebar-drawer" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-warm-yellow text-ink border-2 border-ink">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <nav id="mobile-sidebar-drawer" aria-label="Mobile donor navigation" class="hidden border-t-2 border-ink bg-forest-green px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="#overview" class="rounded-full bg-warm-yellow text-ink border-2 border-ink px-gutter-md py-2 font-label text-label-lg" data-design-text-token="label-lg">Overview</a>
+        <a href="#create-donation" class="px-gutter-md py-2 font-label text-label-lg text-cream" data-design-text-token="label-lg">Create Donation</a>
+        <a href="#active-donations" class="px-gutter-md py-2 font-label text-label-lg text-cream" data-design-text-token="label-lg">My Donations</a>
+        <a href="#ngo-requests" class="px-gutter-md py-2 font-label text-label-lg text-cream" data-design-text-token="label-lg">NGO Requests (2)</a>
+        <a href="#recent-activity" class="px-gutter-md py-2 font-label text-label-lg text-cream" data-design-text-token="label-lg">Pickup Tracking</a>
+        <a href="#impact-chart" class="px-gutter-md py-2 font-label text-label-lg text-cream" data-design-text-token="label-lg">Donation History</a>
+        <a href="#settings" class="px-gutter-md py-2 font-label text-label-lg text-cream" data-design-text-token="label-lg">Settings</a>
+      </nav>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+
+      <!-- TOP HEADER -->
+      <header class="bg-cream border-b-2 border-outline px-gutter-md md:px-gutter-xl py-gutter-lg">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-display-md-mobile md:text-display-md text-forest-green uppercase" data-design-text-token="display-md">
+              WELCOME BACK, CHEF MATEO
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Verde Bistro • Thursday evening rescue window is open
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <!-- Prominent Create Donation CTA -->
+            <button id="create-donation" data-component-id="button-create-donation" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-vibrant-orange text-ink border-2 border-outline px-gutter-lg py-3 shadow-[4px_4px_0px_#14532D] transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+              <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Create Donation</span>
+            </button>
+
+            <!-- Notifications Button -->
+            <button data-component-id="button-notifications" data-component-type="button" data-component-variant="icon" type="button" aria-label="View 3 unread notifications" class="relative inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-container-low text-ink border-2 border-outline transition-transform duration-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+              <span class="absolute -top-1 -right-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-tomato-red text-ink border border-outline font-label text-label-md tabular-nums" aria-hidden="true">3</span>
+            </button>
+
+            <!-- Profile Pill -->
+            <div class="inline-flex items-center gap-gutter-sm rounded-full bg-warm-yellow border-2 border-outline pl-1.5 pr-3 py-1">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkL_DsydVJdARjNjho7U9s-t_pgiMEq2nhSiTXt-CIIwlZ5AsJM55jTMNXjB1KYHVlw16OtfPKPiKZEy1rYQtCA41jQAPFjPuiSW7MUMmA-PQLsBDa-JaknZvEyrltMjPKAkRP_MWKMrda19lXzJmATpGmE46j-q4ei_ui1RWSt0MVvGSE1sMsAezvYJb10LZr9EKQzWFFS5Zazfv0yDGjCKjnY9S8kRQ8uLOukCCM5me56N8cGqs6ybC7b3H0nA" alt="Chef Mateo profile photo" class="w-8 h-8 rounded-full object-cover border border-outline" data-stitch-original-src="2dfdb9954775fb48===../../images/community_restaurant.jpg">
+              <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Chef Mateo</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- DASHBOARD BODY -->
+      <main class="flex-1 px-gutter-md md:px-gutter-xl py-gutter-xl">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+
+          <!-- OVERVIEW KPI CARDS -->
+          <section id="overview" aria-label="Donation overview metrics">
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+              <!-- KPI 1: Total Donations -->
+              <article data-component-id="card-kpi-cream" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-surface-container-low border-2 border-outline p-gutter-lg shadow-[6px_6px_0px_#14532D] flex flex-col justify-between gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-forest-green uppercase" data-design-text-token="label-md">Total Donations</span>
+                  <span class="material-symbols-outlined text-[24px] text-secondary" aria-hidden="true">volunteer_activism</span>
+                </div>
+                <div>
+                  <p class="font-display text-display-lg-mobile md:text-display-lg text-ink tabular-nums" data-design-text-token="display-lg">128</p>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">+14 surplus batches this month</p>
+                </div>
+              </article>
+
+              <!-- KPI 2: Meals Rescued -->
+              <article data-component-id="card-kpi-yellow" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-warm-yellow border-2 border-outline p-gutter-lg shadow-[6px_6px_0px_#14532D] flex flex-col justify-between gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-ink uppercase" data-design-text-token="label-md">Meals Rescued</span>
+                  <span class="material-symbols-outlined text-[24px] text-forest-green" aria-hidden="true">restaurant</span>
+                </div>
+                <div>
+                  <p class="font-display text-display-lg-mobile md:text-display-lg text-ink tabular-nums" data-design-text-token="display-lg">3,840</p>
+                  <p class="font-body text-body-sm text-ink mt-1 tabular-nums" data-design-text-token="body-sm">1,120 kg kept out of landfill</p>
+                </div>
+              </article>
+
+              <!-- KPI 3: Active Listings -->
+              <article data-component-id="card-kpi-orange" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-vibrant-orange border-2 border-outline p-gutter-lg shadow-[6px_6px_0px_#14532D] flex flex-col justify-between gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-ink uppercase" data-design-text-token="label-md">Active Listings</span>
+                  <span class="material-symbols-outlined text-[24px] text-ink" aria-hidden="true">inventory_2</span>
+                </div>
+                <div>
+                  <p class="font-display text-display-lg-mobile md:text-display-lg text-ink tabular-nums" data-design-text-token="display-lg">4</p>
+                  <p class="font-body text-body-sm text-ink mt-1" data-design-text-token="body-sm">2 matched • 2 awaiting pickup</p>
+                </div>
+              </article>
+
+              <!-- KPI 4: Completed Pickups -->
+              <article data-component-id="card-kpi-green" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-forest-green border-2 border-outline p-gutter-lg shadow-[6px_6px_0px_#18170F] flex flex-col justify-between gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-warm-yellow uppercase" data-design-text-token="label-md">Completed Pickups</span>
+                  <span class="material-symbols-outlined text-[24px] text-warm-yellow" aria-hidden="true">verified</span>
+                </div>
+                <div>
+                  <p class="font-display text-display-lg-mobile md:text-display-lg text-cream tabular-nums" data-design-text-token="display-lg">124</p>
+                  <p class="font-body text-body-sm text-warm-yellow mt-1 tabular-nums text-balance" data-design-text-token="body-sm">99.2% on-time handoff score</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- MAIN WORKSPACE GRID -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- LEFT 8 COLUMNS: Active Donations Table + Impact Analytics Chart -->
+            <div class="xl:col-span-8 flex flex-col gap-gutter-xl min-w-0">
+
+              <!-- ACTIVE FOOD DONATION TABLE -->
+              <section id="active-donations" class="rounded-md bg-surface-container-low border-2 border-outline shadow-[6px_6px_0px_#14532D] overflow-hidden">
+                <div class="px-gutter-lg py-gutter-md bg-warm-yellow border-b-2 border-outline flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div>
+                    <h2 class="font-headline text-headline-md text-ink uppercase" data-design-text-token="headline-md">Active Food Donations</h2>
+                    <p class="font-body text-body-sm text-ink" data-design-text-token="body-sm">Live surplus batches queued for NGO pickup</p>
+                  </div>
+                  <span class="rounded-full bg-cream border-2 border-outline px-3 py-1 font-label text-label-md text-forest-green uppercase tabular-nums" data-design-text-token="label-md">
+                    4 Active Batches
+                  </span>
+                </div>
+
+                <div class="overflow-x-auto">
+                  <table class="w-full min-w-[680px] text-left border-collapse">
+                    <thead>
+                      <tr class="border-b-2 border-outline bg-cream">
+                        <th scope="col" class="px-gutter-md py-3 min-w-[210px] font-label text-label-md text-forest-green uppercase whitespace-nowrap" data-design-text-token="label-md">Food Item</th>
+                        <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-forest-green uppercase whitespace-nowrap" data-design-text-token="label-md">Quantity</th>
+                        <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-forest-green uppercase whitespace-nowrap" data-design-text-token="label-md">Pickup Deadline</th>
+                        <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-forest-green uppercase whitespace-nowrap" data-design-text-token="label-md">Status</th>
+                        <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-forest-green uppercase text-right whitespace-nowrap" data-design-text-token="label-md">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant bg-cream">
+                      <!-- Row 1 -->
+                      <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                        <td class="px-gutter-md py-4">
+                          <p class="font-label text-label-lg text-ink whitespace-nowrap" data-design-text-token="label-lg">Sourdough &amp; Rye Loaves</p>
+                          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Harvest Table Hub • Bakery</p>
+                        </td>
+                        <td class="px-gutter-md py-4 font-body text-body-sm text-ink tabular-nums whitespace-nowrap" data-design-text-token="body-sm">42 loaves (18 kg)</td>
+                        <td class="px-gutter-md py-4 font-body text-body-sm text-ink tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Today, 6:30 PM</td>
+                        <td class="px-gutter-md py-4">
+                          <span class="inline-flex items-center rounded-full bg-forest-green text-cream border border-outline px-3 py-1 font-label text-label-md uppercase whitespace-nowrap" data-design-text-token="label-md">Matched</span>
+                        </td>
+                        <td class="px-gutter-md py-4 text-right">
+                          <button type="button" class="inline-flex items-center gap-1 rounded-full bg-warm-yellow text-ink border-2 border-outline px-3 py-1 font-label text-label-md whitespace-nowrap hover:-translate-y-0.5 transition-transform duration-state-change" data-design-text-token="label-md">Track</button>
+                        </td>
+                      </tr>
+
+                      <!-- Row 2 -->
+                      <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                        <td class="px-gutter-md py-4">
+                          <p class="font-label text-label-lg text-ink whitespace-nowrap" data-design-text-token="label-lg">Herb Root Vegetables</p>
+                          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">2 NGO requests waiting</p>
+                        </td>
+                        <td class="px-gutter-md py-4 font-body text-body-sm text-ink tabular-nums whitespace-nowrap" data-design-text-token="body-sm">28 portions (12 kg)</td>
+                        <td class="px-gutter-md py-4 font-body text-body-sm text-ink tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Today, 7:15 PM</td>
+                        <td class="px-gutter-md py-4">
+                          <span class="inline-flex items-center rounded-full bg-vibrant-orange text-ink border border-outline px-3 py-1 font-label text-label-md uppercase whitespace-nowrap" data-design-text-token="label-md">Requested</span>
+                        </td>
+                        <td class="px-gutter-md py-4 text-right">
+                          <button type="button" class="inline-flex items-center gap-1 rounded-full bg-forest-green text-cream border-2 border-outline px-3 py-1 font-label text-label-md whitespace-nowrap hover:-translate-y-0.5 transition-transform duration-state-change" data-design-text-token="label-md">Review</button>
+                        </td>
+                      </tr>
+
+                      <!-- Row 3 -->
+                      <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                        <td class="px-gutter-md py-4">
+                          <p class="font-label text-label-lg text-ink whitespace-nowrap" data-design-text-token="label-lg">Tomato &amp; Basil Soup</p>
+                          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Courier Maya R. • 12 mins away</p>
+                        </td>
+                        <td class="px-gutter-md py-4 font-body text-body-sm text-ink tabular-nums whitespace-nowrap" data-design-text-token="body-sm">16 quarts (15 kg)</td>
+                        <td class="px-gutter-md py-4 font-body text-body-sm text-ink tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Today, 8:00 PM</td>
+                        <td class="px-gutter-md py-4">
+                          <span class="inline-flex items-center rounded-full bg-tomato-red text-ink border border-outline px-3 py-1 font-label text-label-md uppercase whitespace-nowrap" data-design-text-token="label-md">En Route</span>
+                        </td>
+                        <td class="px-gutter-md py-4 text-right">
+                          <button type="button" class="inline-flex items-center gap-1 rounded-full bg-warm-yellow text-ink border-2 border-outline px-3 py-1 font-label text-label-md whitespace-nowrap hover:-translate-y-0.5 transition-transform duration-state-change" data-design-text-token="label-md">QR Code</button>
+                        </td>
+                      </tr>
+
+                      <!-- Row 4 -->
+                      <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                        <td class="px-gutter-md py-4">
+                          <p class="font-label text-label-lg text-ink whitespace-nowrap" data-design-text-token="label-lg">Citrus &amp; Apple Crates</p>
+                          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Fresh produce • Ambient storage</p>
+                        </td>
+                        <td class="px-gutter-md py-4 font-body text-body-sm text-ink tabular-nums whitespace-nowrap" data-design-text-token="body-sm">3 crates (24 kg)</td>
+                        <td class="px-gutter-md py-4 font-body text-body-sm text-ink tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Tomorrow, 10:00 AM</td>
+                        <td class="px-gutter-md py-4">
+                          <span class="inline-flex items-center rounded-full bg-surface-container text-ink border border-outline px-3 py-1 font-label text-label-md uppercase whitespace-nowrap" data-design-text-token="label-md">Open</span>
+                        </td>
+                        <td class="px-gutter-md py-4 text-right">
+                          <button type="button" class="inline-flex items-center gap-1 rounded-full bg-cream text-ink border-2 border-outline px-3 py-1 font-label text-label-md whitespace-nowrap hover:-translate-y-0.5 transition-transform duration-state-change" data-design-text-token="label-md">Edit</button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <!-- SMALL IMPACT ANALYTICS CHART -->
+              <section id="impact-chart" class="rounded-md bg-cream border-2 border-outline p-gutter-lg shadow-[6px_6px_0px_#14532D] flex flex-col gap-gutter-lg">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                  <div>
+                    <h2 class="font-headline text-headline-md text-forest-green uppercase" data-design-text-token="headline-md">Weekly Meals Rescued</h2>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">312 meals shared across the past 7 days</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-warm-yellow border-2 border-outline px-3 py-1 font-label text-label-md text-ink uppercase tabular-nums" data-design-text-token="label-md">
+                    +18% vs last week
+                  </span>
+                </div>
+
+                <!-- Retro Bar Chart -->
+                <div class="grid grid-cols-7 gap-gutter-sm sm:gap-gutter-md items-end pt-gutter-md border-t-2 border-outline-variant" role="img" aria-label="Bar chart showing daily meals rescued from Monday to Sunday: Mon 38, Tue 44, Wed 32, Thu 64, Fri 56, Sat 48, Sun 30">
+                  <div class="flex flex-col items-center gap-gutter-xs">
+                    <span class="font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">38</span>
+                    <div class="w-full max-w-[44px] h-20 rounded-t-sm bg-forest-green border-2 border-outline"></div>
+                    <span class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Mon</span>
+                  </div>
+
+                  <div class="flex flex-col items-center gap-gutter-xs">
+                    <span class="font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">44</span>
+                    <div class="w-full max-w-[44px] h-24 rounded-t-sm bg-forest-green border-2 border-outline"></div>
+                    <span class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Tue</span>
+                  </div>
+
+                  <div class="flex flex-col items-center gap-gutter-xs">
+                    <span class="font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">32</span>
+                    <div class="w-full max-w-[44px] h-16 rounded-t-sm bg-warm-yellow border-2 border-outline"></div>
+                    <span class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Wed</span>
+                  </div>
+
+                  <div class="flex flex-col items-center gap-gutter-xs">
+                    <span class="font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">64</span>
+                    <div class="w-full max-w-[44px] h-32 rounded-t-sm bg-vibrant-orange border-2 border-outline"></div>
+                    <span class="font-label text-label-md text-ink uppercase" data-design-text-token="label-md">Thu</span>
+                  </div>
+
+                  <div class="flex flex-col items-center gap-gutter-xs">
+                    <span class="font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">56</span>
+                    <div class="w-full max-w-[44px] h-28 rounded-t-sm bg-forest-green border-2 border-outline"></div>
+                    <span class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Fri</span>
+                  </div>
+
+                  <div class="flex flex-col items-center gap-gutter-xs">
+                    <span class="font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">48</span>
+                    <div class="w-full max-w-[44px] h-24 rounded-t-sm bg-tomato-red border-2 border-outline"></div>
+                    <span class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Sat</span>
+                  </div>
+
+                  <div class="flex flex-col items-center gap-gutter-xs">
+                    <span class="font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">30</span>
+                    <div class="w-full max-w-[44px] h-14 rounded-t-sm bg-warm-yellow border-2 border-outline"></div>
+                    <span class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Sun</span>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- RIGHT 4 COLUMNS: Incoming NGO Requests + Recent Donation Activity -->
+            <div class="xl:col-span-4 flex flex-col gap-gutter-xl">
+
+              <!-- INCOMING NGO REQUESTS -->
+              <section id="ngo-requests" class="rounded-md bg-warm-yellow border-2 border-outline p-gutter-lg shadow-[6px_6px_0px_#14532D] flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h2 class="font-headline text-headline-md text-ink uppercase" data-design-text-token="headline-md">NGO Requests</h2>
+                  <span class="shrink-0 whitespace-nowrap rounded-full bg-tomato-red text-ink border-2 border-outline px-2.5 py-0.5 font-label text-label-md uppercase tabular-nums" data-design-text-token="label-md">2 New</span>
+                </div>
+
+                <!-- Request Card 1 -->
+                <article data-component-id="card-ngo-request" data-component-type="card" data-component-variant="action" class="rounded-md bg-cream border-2 border-outline p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div>
+                      <h3 class="font-title text-title-md text-forest-green" data-design-text-token="title-md">Eastside Pantry</h3>
+                      <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">1.1 km away • 97% AI Match</p>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-sm text-ink" data-design-text-token="body-sm">
+                    Requesting <strong>28 portions</strong> of Herb Root Vegetables for 7:00 PM dinner service.
+                  </p>
+                  <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+                    <button type="button" class="ngo-accept-btn flex-1 rounded-full bg-forest-green text-cream border-2 border-outline py-2 font-label text-label-md uppercase hover:-translate-y-0.5 transition-transform duration-state-change" data-design-text-token="label-md">Accept</button>
+                    <button type="button" class="rounded-full bg-surface-container-low text-ink border-2 border-outline px-4 py-2 font-label text-label-md uppercase hover:-translate-y-0.5 transition-transform duration-state-change" data-design-text-token="label-md">Decline</button>
+                  </footer>
+                </article>
+
+                <!-- Request Card 2 -->
+                <article data-component-id="card-ngo-request" data-component-type="card" data-component-variant="action" class="rounded-md bg-cream border-2 border-outline p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div>
+                      <h3 class="font-title text-title-md text-forest-green" data-design-text-token="title-md">St. Jude Kitchen</h3>
+                      <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">2.3 km away • 94% AI Match</p>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-sm text-ink" data-design-text-token="body-sm">
+                    Requesting <strong>3 crates</strong> of Citrus &amp; Apple Crates for tomorrow&#39;s morning baskets.
+                  </p>
+                  <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+                    <button type="button" class="ngo-accept-btn flex-1 rounded-full bg-forest-green text-cream border-2 border-outline py-2 font-label text-label-md uppercase hover:-translate-y-0.5 transition-transform duration-state-change" data-design-text-token="label-md">Accept</button>
+                    <button type="button" class="rounded-full bg-surface-container-low text-ink border-2 border-outline px-4 py-2 font-label text-label-md uppercase hover:-translate-y-0.5 transition-transform duration-state-change" data-design-text-token="label-md">Decline</button>
+                  </footer>
+                </article>
+              </section>
+
+              <!-- RECENT DONATION ACTIVITY -->
+              <section id="recent-activity" class="rounded-md bg-surface-container-low border-2 border-outline p-gutter-lg shadow-[6px_6px_0px_#14532D] flex flex-col gap-gutter-md">
+                <h2 class="font-headline text-headline-md text-forest-green uppercase" data-design-text-token="headline-md">Recent Activity</h2>
+
+                <ul class="flex flex-col gap-gutter-md">
+                  <li class="flex items-center gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+                    <span class="w-3 h-3 rounded-full bg-forest-green border border-outline shrink-0" aria-hidden="true"></span>
+                    <div>
+                      <p class="font-body text-body-sm text-ink" data-design-text-token="body-sm"><strong>Maya R.</strong> picked up 24 trays of Rosemary Focaccia</p>
+                      <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">18 mins ago</span>
+                    </div>
+                  </li>
+
+                  <li class="flex items-center gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+                    <span class="w-3 h-3 rounded-full bg-vibrant-orange border border-outline shrink-0" aria-hidden="true"></span>
+                    <div>
+                      <p class="font-body text-body-sm text-ink" data-design-text-token="body-sm"><strong>Harvest Table Hub</strong> confirmed 42 Sourdough Loaves</p>
+                      <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">45 mins ago</span>
+                    </div>
+                  </li>
+
+                  <li class="flex items-center gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+                    <span class="w-3 h-3 rounded-full bg-tomato-red border border-outline shrink-0" aria-hidden="true"></span>
+                    <div>
+                      <p class="font-body text-body-sm text-ink text-balance" data-design-text-token="body-sm"><strong>AI Listing Tool</strong> tagged 16 qt Tomato &amp; Basil Soup</p>
+                      <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">2 hours ago</span>
+                    </div>
+                  </li>
+
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="w-3 h-3 rounded-full bg-warm-yellow border border-outline shrink-0" aria-hidden="true"></span>
+                    <div>
+                      <p class="font-body text-body-sm text-ink" data-design-text-token="body-sm"><strong>Verde Bistro</strong> crossed 3,800+ Meals Rescued</p>
+                      <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Yesterday</span>
+                    </div>
+                  </li>
+                </ul>
+              </section>
+
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-sidebar-toggle');
+      var drawer = document.getElementById('mobile-sidebar-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.classList.contains('hidden');
+          if (isHidden) {
+            drawer.classList.remove('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.classList.add('hidden');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var acceptButtons = document.querySelectorAll('.ngo-accept-btn');
+      acceptButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.textContent = 'Confirmed';
+          btn.classList.remove('bg-forest-green', 'text-cream');
+          btn.classList.add('bg-vibrant-orange', 'text-ink');
+          btn.disabled = true;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

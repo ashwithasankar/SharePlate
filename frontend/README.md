@@ -1,16 +1,34 @@
-# React + Vite
+# SharePlate frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This React + Vite frontend contains the public landing page and a donor dashboard concept demo. The dashboard is entirely frontend-only: its sample content and interactions are local React state and are not sent to a backend.
 
-Currently, two official plugins are available:
+## Routes
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `/` — public SharePlate landing page (`src/App.jsx`). Existing section links remain in-page anchors.
+- `/donor-dashboard` — donor dashboard (`src/features/donor-dashboard/DonorDashboard.jsx`). The small path switch is in `src/AppRouter.jsx`; no routing package is used.
 
-## React Compiler
+The landing page footer links to the dashboard demo. Browser back/forward navigation between the two routes is supported.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Donor dashboard
 
-## Expanding the ESLint configuration
+The dashboard follows `design-reference/stitch-exports/donor-dashboard.html`: forest green navigation, cream surfaces, warm yellow/orange panels, tomato red status accents, Anton display type, DM Sans body type, bold borders, rounded corners, and offset shadows. Dashboard-specific tokens and responsive styles are scoped in `src/features/donor-dashboard/donor-dashboard.css`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Reusable components live in `src/features/donor-dashboard/components/`; sample donations, KPIs, requests, chart values, activity, and navigation live in `data/dashboardData.js`. The desktop sidebar, mobile drawer, table, request cards, weekly chart, and activity list use the export's sample content.
+
+Create and edit actions update local sample listings. NGO Accept/Decline buttons update local request state. Track opens a mock pickup view, QR Code opens a decorative non-scannable verification preview, and the notification, profile, and settings controls open local panels. None of these actions represents a real donation, pickup, account, notification, or AI match.
+
+The supplied export references a remote profile image; the interface falls back to initials if it cannot load. Anton and DM Sans are loaded from Google Fonts when available, with system fallbacks. No package dependencies were added.
+
+## Development
+
+From this directory:
+
+- `npm run dev` starts the Vite development server.
+- `npm run lint` runs ESLint.
+- `npm run build` creates the production bundle.
+
+The project uses React 19 and Vite. The dashboard route uses the browser History API and the Vite SPA fallback.
+
+## Design source
+
+The landing page follows the approved Google Stitch preview linked in its original brief. The donor dashboard uses `design-reference/stitch-exports/donor-dashboard.html` as its source. The export is retained as reference material; its standalone Tailwind and DOM-manipulating scripts are not shipped by the React implementation.
